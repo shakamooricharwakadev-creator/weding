@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin · Wedding</title>
+<style>
+body{margin:0;background:#e4d5b4;color:#3b2a22;font:16px/1.5 Georgia,serif}
+main{max-width:720px;margin:auto;padding:20px}h1{color:#6e2a30;font-weight:400}h2{color:#6e2a30;border-bottom:1px solid #9c7b45;padding-bottom:4px;margin-top:34px;font-weight:400}
+label{display:block;margin:10px 0 2px;font-size:.9rem;color:#6b5230}input,textarea{width:100%;padding:9px;border:1px solid #9c7b45;background:#f6eedb;font:inherit;color:inherit;border-radius:3px}
+.row{display:flex;gap:8px;align-items:center;background:#efe4cc;border:1px solid #c9b48a;padding:8px;margin:8px 0}.row>*{flex:1}.row img,.row video{flex:0 0 70px;width:70px;height:60px;object-fit:cover}.row button{flex:0 0 auto}
+button,.up{padding:9px 18px;border:1px solid #6e2a30;background:#6e2a30;color:#efe4cc;font:inherit;cursor:pointer;border-radius:3px;display:inline-block}.ghost{background:none;color:#6e2a30}
+#msg{position:sticky;top:0;background:#6e2a30;color:#efe4cc;padding:8px;text-align:center;display:none}.up input{display:none}
+</style></head><body><div id="msg"></div><main>
+<h1>Wedding Admin</h1><label>Admin password<input type="password" id="pw" placeholder="Same as ADMIN_PASSWORD in Vercel"></label>
+<div id="f"></div><p><button onclick="save()">Save &amp; Publish</button> <a href="/" target="_blank">View site</a></p></main>
+<script src="/defaults.js"></script>
+<script type="module">
+import { upload } from 'https://esm.sh/@vercel/blob@0.27.0/client';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S=JSON.parse(JSON.stringify(DEF));
+const g=p=>p.split('.').reduce((o,k)=>o?.[k],S);
+window.s=(p,v)=>{const k=p.split('.');let o=S;while(k.length>1)o=o[k.shift()]??={};o[k[0]]=v};
+const msg=t=>{m.textContent=t;m.style.display=t?'block':'none'};const m=document.getElementById('msg');
+const inp=(l,p,t='text')=>`<label>${l}<input type="${t}" value="${esc(g(p))}" oninput="s('${p}',this.value)"></label>`;
+const ta=(l,p)=>`<label>${l}<textarea rows="4" oninput="s('${p}',this.value)">${esc(g(p))}</textarea></label>`;
+async function up(file){msg('Uploading '+file.name+'…');try{const b=await upload(file.name,file,{access:'public',handleUploadUrl:'/api/upload',clientPayload:pw.value});msg('');return b.url}catch(e){msg('Upload failed: '+e.message);throw e}}
+const pick=(id,acc,multi)=>`<label class="up">＋ Upload<input type="file" accept="${acc}" ${multi?'multiple':''} onchange="addF('${id}',this.files)"></label>`;
+window.addF=async(id,files)=>{for(const f of files){const u=await up(f);
+ if(id=='bike')S.bikePhoto=u;else if(id=='tracks')S.tracks.push({title:f.name.replace(/\.[^.]+$/,''),url:u});else S.gallery.push({type:f.type.startsWith('video')?'video':'image',url:u,caption:''})}
+ msg('Uploaded. Remember to Save & Publish.');draw()};
+window.rm=(k,i)=>{S[k].splice(i,1);draw()};
+window.addEv=()=>{S.events.push({name:'',time:'',note:''});draw()};
+function draw(){f.innerHTML=`
+<h2>Couple &amp; Date</h2>${inp('Groom','groom')}${inp('Bride','bride')}
+<label>Wedding date &amp; time (IST)<input type="datetime-local" value="${esc(S.date.slice(0,16))}" oninput="s('date',this.value+':00+05:30')"></label>
+${inp('Groom’s parents','groomParents')}${inp('Bride’s parents','brideParents')}${inp('Hosts / With best compliments from','host')}
+<h2>Venue</h2>${inp('Venue name','venue.name')}${inp('Address','venue.addr')}${inp('Google Maps link','venue.map')}
+<h2>Our Story &amp; Bike Photo</h2>${ta('Story text','story')}
+<label>Bike photo (shown in Polaroid style)</label>${S.bikePhoto?`<img src="${esc(S.bikePhoto)}" height="90"> `:''}${pick('bike','image/*')}
+<h2>Events</h2>${S.events.map((x,i)=>`<div class="row"><input placeholder="Name" value="${esc(x.name)}" oninput="s('events.${i}.name',this.value)"><input placeholder="Time" value="${esc(x.time)}" oninput="s('events.${i}.time',this.value)"><input placeholder="Note" value="${esc(x.note)}" oninput="s('events.${i}.note',this.value)"><button class="ghost" onclick="rm('events',${i})">✕</button></div>`).join('')}<button class="ghost" onclick="addEv()">＋ Add event</button>
+<h2>Songs</h2><p style="font-size:.9rem">Upload MP3s you have the right to use. With none uploaded, a built-in music-box tune plays.</p>
+${S.tracks.map((x,i)=>`<div class="row"><input value="${esc(x.title)}" oninput="s('tracks.${i}.title',this.value)"><audio controls src="${esc(x.url)}" style="height:34px"></audio><button class="ghost" onclick="rm('tracks',${i})">✕</button></div>`).join('')}${pick('tracks','audio/*',1)}
+<h2>Photos &amp; Videos</h2>${S.gallery.map((x,i)=>`<div class="row">${x.type=='video'?`<video src="${esc(x.url)}"></video>`:`<img src="${esc(x.url)}">`}<input placeholder="Caption" value="${esc(x.caption)}" oninput="s('gallery.${i}.caption',this.value)"><button class="ghost" onclick="rm('gallery',${i})">✕</button></div>`).join('')}${pick('gallery','image/*,video/*',1)}`}
+fetch('/api/content').then(r=>r.json()).then(j=>{S={...S,...j,venue:{...S.venue,...(j.venue||{})}}}).catch(()=>{}).finally(draw);
+window.save=async()=>{msg('Saving…');const r=await fetch('/api/content',{method:'PUT',headers:{'Content-Type':'application/json','x-admin':pw.value},body:JSON.stringify(S)});const j=await r.json();msg(r.ok?'Published ✓':'Error: '+j.error);setTimeout(()=>msg(''),3500)};
+</script></body></html>

@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nikhil & Yashashwini · Wedding</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&family=Noto+Serif+Telugu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#efe4cc;--paper2:#e4d5b4;--ink:#3b2a22;--wine:#6e2a30;--gold:#9c7b45}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.6 'Cormorant Garamond','Noto Serif Telugu',serif;text-align:center;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.22;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:49;box-shadow:inset 0 0 160px rgba(90,60,30,.35)}
+h1,h2,h3{font-family:'IM Fell English','Noto Serif Telugu',serif;font-weight:400;color:var(--wine);margin:0}
+section{padding:70px 20px;max-width:880px;margin:auto}
+h2{font-size:2.1rem;margin-bottom:8px}h2:after{content:"❦";display:block;color:var(--gold);font-size:1.2rem;margin:6px 0 22px}
+.frame{border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:-9px;padding:48px 20px;background:rgba(255,248,230,.35)}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center}
+.hero h1{font-size:clamp(2.4rem,9vw,4.6rem);line-height:1.1}.hero .amp{font-style:italic;color:var(--gold);font-size:2rem;display:block}
+.sm{letter-spacing:.25em;text-transform:uppercase;font-size:.8rem;color:var(--gold)}
+.date{font-size:1.4rem;margin-top:14px;font-style:italic}
+.cd{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cd div{width:92px;padding:14px 0;border:1px solid var(--gold);background:var(--paper2);border-radius:4px}
+.cd b{display:block;font:400 2.3rem 'IM Fell English';color:var(--wine);animation:tick 1s steps(1) infinite}
+@keyframes tick{50%{transform:translateY(-1px)}}
+.card{border:1px solid var(--gold);background:rgba(255,248,230,.4);padding:18px;margin:14px auto;max-width:520px}
+.btn{display:inline-block;margin-top:14px;padding:10px 26px;border:1px solid var(--wine);color:var(--wine);text-decoration:none;background:none;font:inherit;cursor:pointer;letter-spacing:.1em}
+.btn:hover{background:var(--wine);color:var(--paper)}
+.road{position:relative;height:130px;overflow:hidden;border-bottom:2px dashed var(--gold);max-width:880px;margin:auto}
+.bike{position:absolute;bottom:2px;left:-180px;width:150px;stroke:var(--wine);fill:none;stroke-width:3}
+.road.in .bike{animation:ride 7s ease-in-out forwards}
+@keyframes ride{to{left:calc(50% - 75px)}}
+.bike .w{animation:spin 1s linear infinite;transform-box:fill-box;transform-origin:center}.road.in.done .w{animation:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bikeph{max-width:360px;width:100%;border:8px solid #f6eedb;box-shadow:0 4px 14px rgba(60,40,20,.4);transform:rotate(-2deg);margin-top:20px;filter:sepia(.35)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.pol{background:#f6eedb;padding:10px 10px 6px;box-shadow:0 3px 10px rgba(60,40,20,.35);transform:rotate(var(--r));transition:.3s}
+.pol:hover{transform:rotate(0) scale(1.04)}.pol img,.pol video{width:100%;height:200px;object-fit:cover;filter:sepia(.4) contrast(.95);display:block;cursor:zoom-in}
+.pol p{margin:6px 0 0;font-style:italic;font-size:.95rem}
+.rv{opacity:0;transform:translateY(26px);transition:1.1s}.rv.on{opacity:1;transform:none}
+.petal{position:fixed;top:-30px;width:11px;height:14px;background:#b0803c;opacity:.45;border-radius:60% 0 60% 0;z-index:40;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(540deg)}}
+#open{position:fixed;inset:0;z-index:100;background:var(--paper2);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1s}
+.seal{width:110px;height:110px;border-radius:50%;background:var(--wine);color:#e8d7b0;font:2.4rem 'IM Fell English';display:grid;place-items:center;cursor:pointer;border:4px double #c9a86a;animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.07)}}
+#bar{position:fixed;top:12px;right:12px;z-index:60;display:flex;gap:8px}
+#bar button{width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:var(--paper2);color:var(--wine);font:1rem 'IM Fell English';cursor:pointer}
+#lb{position:fixed;inset:0;background:rgba(30,20,10,.9);z-index:120;display:none;align-items:center;justify-content:center}#lb img,#lb video{max-width:94vw;max-height:90vh}
+.te{font-family:'Noto Serif Telugu',serif;line-height:1.9}
+</style></head><body>
+<div id="open"><p class="sm">With joy we invite you</p><h1 style="margin:10px 0 24px;font-size:2rem">Nikhil &amp; Yashashwini</h1><div class="seal" onclick="enter()">N&amp;Y</div><p style="margin-top:20px;font-style:italic">Tap the seal to open</p></div>
+<div id="bar"><button id="mus" title="Music">♪</button><button id="lng" title="Language">తె</button></div>
+<div id="app"></div><div id="lb" onclick="this.style.display='none';this.innerHTML=''"></div>
+<audio id="au"></audio>
+<script src="/defaults.js"></script>
+<script>
+const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TX={en:{k:'Srirasthu · Shubhamasthu · Avignamasthu',w:'Wedding Invitation',inv:'We solicit your gracious presence with family and friends on the auspicious occasion of the marriage of',son:'Eldest Son of',with:'with',dau:'Eldest Daughter of',cd:'Counting down to the big day',d:'Days',h:'Hours',m:'Minutes',s:'Seconds',ev:'The Celebration',st:'Our Story',ven:'Venue',map:'Open in Maps',gal:'Moments',reg:'With best compliments from',ride:'Ready to ride into forever',now:'Today is the day!'},
+te:{k:'శ్రీరస్తు · శుభమస్తు · అవిఘ్నమస్తు',w:'వివాహ మహోత్సవ ఆహ్వాన శుభపత్రిక',inv:'శ్రవణా నక్షత్రయుక్త ధనుర్లగ్న పుష్కరాంశ సుముహూర్తమున మా ప్రథమ పుత్రుని వివాహానికి మీ రాకను ఆకాంక్షిస్తున్నాము',son:'ప్రథమ పుత్రుడు',with:'వివాహము',dau:'ప్రథమ పుత్రిక',cd:'శుభ ముహూర్తానికి మిగిలిన సమయం',d:'రోజులు',h:'గంటలు',m:'నిమిషాలు',s:'సెకన్లు',ev:'వేడుక',st:'మా కథ',ven:'కళ్యాణ వేదిక',map:'మ్యాప్‌లో చూడండి',gal:'మధుర క్షణాలు',reg:'బంధుమిత్రుల అభినందనలతో',ride:'జీవితమనే ప్రయాణానికి సిద్ధం',now:'ఈరోజే శుభ దినం!'}};
+let C=JSON.parse(JSON.stringify(DEF)),L='en';
+fetch('/api/content').then(r=>r.json()).then(j=>{C={...C,...j,venue:{...C.venue,...(j.venue||{})}}}).catch(()=>{}).finally(()=>render());
+const BIKE=`<svg class="bike" viewBox="0 0 150 80"><g class="w"><circle cx="28" cy="56" r="20"/><path d="M28 36v40M8 56h40"/></g><g class="w"><circle cx="122" cy="56" r="20"/><path d="M122 36v40M102 56h40"/></g><path d="M28 56l30-24h34l30 24M58 32l-8-12h-14M92 32l14-16h12M58 32l16 24h-6M50 20c6-6 20-6 28 0l6 12H56z" /><path d="M64 56h30M92 32l-8 24"/></svg>`;
+function render(){const t=TX[L],c=C,te=L=='te'?' te':'';
+document.documentElement.lang=L;
+app.innerHTML=`<section class="hero"><div class="frame rv" style="width:100%"><p class="sm">${t.k}</p><p class="sm" style="margin-top:20px">${t.w}</p>
+<h1 style="margin-top:18px">${e(c.groom)}<span class="amp">&amp;</span>${e(c.bride)}</h1>
+<p class="date">${new Date(c.date).toLocaleDateString(L=='te'?'te-IN':'en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'})} · 08:08 ${L=='te'?'ఉ.':'AM'}</p><p style="color:var(--gold)">${e(c.venue.name)}, Hanumakonda</p></div></section>
+<section class="rv"><h2>${t.cd}</h2><div class="cd" id="cd"></div></section>
+<section class="rv"><div class="card${te}"><p>${t.inv}</p><p>${t.son}<br><b>${e(c.groomParents)}</b></p><h3 style="font-size:2rem">${e(c.groom)}</h3><p class="sm">${t.with}</p><h3 style="font-size:2rem">${e(c.bride)}</h3><p>${t.dau}<br><b>${e(c.brideParents)}</b></p></div></section>
+<section class="rv"><h2>${t.ev}</h2>${c.events.map(x=>`<div class="card"><h3>${e(x.name)}</h3><div>${e(x.time)}</div><i>${e(x.note)}</i></div>`).join('')}</section>
+<div class="road rv" id="road">${BIKE}</div>
+<section class="rv"><h2>${t.st}</h2><p style="max-width:560px;margin:auto">${e(c.story)}</p>${c.bikePhoto?`<img class="bikeph" src="${e(c.bikePhoto)}">`:''}<p class="sm" style="margin-top:24px">${t.ride}</p></section>
+<section class="rv"><h2>${t.ven}</h2><div class="card"><h3>${e(c.venue.name)}</h3><p>${e(c.venue.addr)}</p><a class="btn" target="_blank" href="${e(c.venue.map)}">${t.map}</a></div></section>
+${c.gallery.length?`<section><h2>${t.gal}</h2><div class="grid">${c.gallery.map((g,i)=>`<figure class="pol rv" style="margin:0;--r:${(i%5-2)*1.6}deg">${g.type=='video'?`<video src="${e(g.url)}" preload="metadata" muted playsinline onclick="zoom(${i})"></video>`:`<img loading="lazy" src="${e(g.url)}" onclick="zoom(${i})">`}<p>${e(g.caption)}</p></figure>`).join('')}</div></section>`:''}
+<section class="rv"><p class="sm">${t.reg}</p><p><b>${e(c.host)}</b></p><p style="font-style:italic">Near &amp; Dear</p></section>`;
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));tick();}
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');if(x.target.id=='road'){x.target.classList.add('in');setTimeout(()=>x.target.classList.add('done'),7000)}}}),{threshold:.2});
+function tick(){const el=document.getElementById('cd');if(!el)return;const t=TX[L];let d=new Date(C.date)-Date.now();
+if(d<=0){el.innerHTML=`<h3>${t.now}</h3>`;return}
+const v=[d/864e5,d/36e5%24,d/6e4%60,d/1e3%60].map(Math.floor);el.innerHTML=[t.d,t.h,t.m,t.s].map((l,i)=>`<div><b>${String(v[i]).padStart(2,'0')}</b><span class="sm">${l}</span></div>`).join('')}
+setInterval(tick,1000);
+lng.onclick=()=>{L=L=='en'?'te':'en';lng.textContent=L=='en'?'తె':'En';render()};
+function zoom(i){const g=C.gallery[i];lb.innerHTML=g.type=='video'?`<video src="${e(g.url)}" controls autoplay></video>`:`<img src="${e(g.url)}">`;lb.style.display='flex';}
+function petal(){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.setProperty('--x',(Math.random()*160-80)+'px');p.style.animationDuration=9+Math.random()*7+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),16000)}
+/* music: uploaded tracks, or a built-in music-box (Pachelbel's Canon, public domain) */
+let on=false,ti=0,ac,timer;
+const CH=[[293.7,440,587.3,740],[220,329.6,440,554.4],[246.9,370,493.9,587.3],[185,277.2,370,440],[196,293.7,392,493.9],[293.7,370,440,587.3],[196,293.7,392,493.9],[220,329.6,440,554.4]];
+function box(){if(!on)return;ac=ac||new AudioContext();let t=ac.currentTime+.05,k=0;
+CH.forEach(ch=>{for(let r=0;r<2;r++)ch.concat([ch[2],ch[1]]).slice(0,4).forEach(f=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f/(r?1:2);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.2);t+=.42})});
+timer=setTimeout(box,(t-ac.currentTime)*1000-300)}
+function play(){on=true;mus.textContent='♪';if(C.tracks.length){au.src=C.tracks[ti%C.tracks.length].url;au.play().catch(()=>{})}else box()}
+function stop(){on=false;mus.textContent='✕';au.pause();clearTimeout(timer)}
+au.onended=()=>{ti++;play()};mus.onclick=()=>on?stop():play();
+function enter(){open.style.opacity=0;setTimeout(()=>open.remove(),1000);play();setInterval(petal,1800)}
+</script></body></html>
