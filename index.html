@@ -44,10 +44,9 @@ h2{font-size:2.1rem;margin-bottom:8px}h2:after{content:"❦";display:block;color
 #lb{position:fixed;inset:0;background:rgba(30,20,10,.9);z-index:120;display:none;align-items:center;justify-content:center}#lb img,#lb video{max-width:94vw;max-height:90vh}
 .te{font-family:'Noto Serif Telugu',serif;line-height:1.9}
 </style></head><body>
-<div id="open"><p class="sm">With joy we invite you</p><h1 style="margin:10px 0 24px;font-size:2rem">Nikhil &amp; Yashashwini</h1><div class="seal" onclick="enter()">N&amp;Y</div><p style="margin-top:20px;font-style:italic">Tap the seal to open</p></div>
-<div id="bar"><button id="mus" title="Music">♪</button><button id="lng" title="Language">తె</button></div>
-<div id="app"></div><div id="lb" onclick="this.style.display='none';this.innerHTML=''"></div>
-<audio id="au"></audio>
+<div id="bar"><button id="musbtn" title="Music">♪</button><button id="lngbtn" title="Language">తె</button></div>
+<div id="appr"></div><div id="lbox" onclick="this.style.display='none';this.innerHTML=''"></div>
+<audio id="aud"></audio>
 <script src="/defaults.js"></script>
 <script>
 const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -58,7 +57,7 @@ fetch('/api/content').then(r=>r.json()).then(j=>{C={...C,...j,venue:{...C.venue,
 const BIKE=`<svg class="bike" viewBox="0 0 150 80"><g class="w"><circle cx="28" cy="56" r="20"/><path d="M28 36v40M8 56h40"/></g><g class="w"><circle cx="122" cy="56" r="20"/><path d="M122 36v40M102 56h40"/></g><path d="M28 56l30-24h34l30 24M58 32l-8-12h-14M92 32l14-16h12M58 32l16 24h-6M50 20c6-6 20-6 28 0l6 12H56z" /><path d="M64 56h30M92 32l-8 24"/></svg>`;
 function render(){const t=TX[L],c=C,te=L=='te'?' te':'';
 document.documentElement.lang=L;
-app.innerHTML=`<section class="hero"><div class="frame rv" style="width:100%"><p class="sm">${t.k}</p><p class="sm" style="margin-top:20px">${t.w}</p>
+document.getElementById("appr").innerHTML=`<section class="hero"><div class="frame rv" style="width:100%"><p class="sm">${t.k}</p><p class="sm" style="margin-top:20px">${t.w}</p>
 <h1 style="margin-top:18px">${e(c.groom)}<span class="amp">&amp;</span>${e(c.bride)}</h1>
 <p class="date">${new Date(c.date).toLocaleDateString(L=='te'?'te-IN':'en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'})} · 08:08 ${L=='te'?'ఉ.':'AM'}</p><p style="color:var(--gold)">${e(c.venue.name)}, Hanumakonda</p></div></section>
 <section class="rv"><h2>${t.cd}</h2><div class="cd" id="cd"></div></section>
@@ -75,8 +74,8 @@ function tick(){const el=document.getElementById('cd');if(!el)return;const t=TX[
 if(d<=0){el.innerHTML=`<h3>${t.now}</h3>`;return}
 const v=[d/864e5,d/36e5%24,d/6e4%60,d/1e3%60].map(Math.floor);el.innerHTML=[t.d,t.h,t.m,t.s].map((l,i)=>`<div><b>${String(v[i]).padStart(2,'0')}</b><span class="sm">${l}</span></div>`).join('')}
 setInterval(tick,1000);
-lng.onclick=()=>{L=L=='en'?'te':'en';lng.textContent=L=='en'?'తె':'En';render()};
-function zoom(i){const g=C.gallery[i];lb.innerHTML=g.type=='video'?`<video src="${e(g.url)}" controls autoplay></video>`:`<img src="${e(g.url)}">`;lb.style.display='flex';}
+lngbtn.onclick=()=>{L=L=='en'?'te':'en';lngbtn.textContent=L=='en'?'తె':'En';render()};
+function zoom(i){const g=C.gallery[i];lbox.innerHTML=g.type=='video'?`<video src="${e(g.url)}" controls autoplay></video>`:`<img src="${e(g.url)}">`;lbox.style.display='flex';}
 function petal(){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.setProperty('--x',(Math.random()*160-80)+'px');p.style.animationDuration=9+Math.random()*7+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),16000)}
 /* music: uploaded tracks, or a built-in music-box (Pachelbel's Canon, public domain) */
 let on=false,ti=0,ac,timer;
@@ -84,8 +83,11 @@ const CH=[[293.7,440,587.3,740],[220,329.6,440,554.4],[246.9,370,493.9,587.3],[1
 function box(){if(!on)return;ac=ac||new AudioContext();let t=ac.currentTime+.05,k=0;
 CH.forEach(ch=>{for(let r=0;r<2;r++)ch.concat([ch[2],ch[1]]).slice(0,4).forEach(f=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f/(r?1:2);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.2);t+=.42})});
 timer=setTimeout(box,(t-ac.currentTime)*1000-300)}
-function play(){on=true;mus.textContent='♪';if(C.tracks.length){au.src=C.tracks[ti%C.tracks.length].url;au.play().catch(()=>{})}else box()}
-function stop(){on=false;mus.textContent='✕';au.pause();clearTimeout(timer)}
-au.onended=()=>{ti++;play()};mus.onclick=()=>on?stop():play();
-function enter(){open.style.opacity=0;setTimeout(()=>open.remove(),1000);play();setInterval(petal,1800)}
+function play(){on=true;musbtn.textContent='♪';try{if(C.tracks.length){aud.src=C.tracks[ti%C.tracks.length].url;aud.play().catch(()=>{})}else box()}catch(err){console.log(err)}}
+function stop(){on=false;musbtn.textContent='✕';aud.pause();clearTimeout(timer)}
+aud.onended=()=>{ti++;play()};musbtn.onclick=()=>on?stop():play();
+var started=false;
+setInterval(petal,1800);
+function enter(){if(started)return;started=true;play()}
+['click','touchstart','keydown','scroll','wheel'].forEach(function(ev){window.addEventListener(ev,enter,{once:true,passive:true})});
 </script></body></html>
